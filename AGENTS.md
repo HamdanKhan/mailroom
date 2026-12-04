@@ -23,3 +23,9 @@ pyproject.toml). Run things with `uv run ...`, add deps with `uv add ...`.
   writing any implementation.
 - Only once the checks are in place and failing does Claude write the
   code to make them pass.
+
+## Dates
+
+- Never read today's date inside the logic. Pass the run date in. Only
+  the command line (argument parsing in `main()`) may call
+  `date.today()` — every other function takes `run_date` as a parameter.
